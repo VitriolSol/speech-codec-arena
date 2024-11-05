@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data / audio dumps
+data/raw/
+data/cache/
+data/results/
+*.wav
+*.flac
+*.mp3
+
+# Model weights
+checkpoints/
+weights/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Arena artifacts
+runs/
+reports/*.html
+reports/*.png
+reports/*.pdf
+
+# Jupyter
+.ipynb_checkpoints/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
