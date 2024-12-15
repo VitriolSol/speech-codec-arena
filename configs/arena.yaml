@@ -1,0 +1,29 @@
+seed: 1234
+device: auto
+normalize: true
+
+dataset:
+  kind: librispeech
+  root: data/raw/LibriSpeech
+  split: dev-clean
+  max_samples: 64
+  min_duration: 1.0
+  max_duration: 15.0
+
+codecs:
+  - kind: encodec
+    sample_rate: 24000
+    bandwidth: 6.0
+  - kind: encodec
+    sample_rate: 24000
+    bandwidth: 1.5
+  - kind: dac
+    sample_rate: 24000
+    n_codebooks: 8
+
+metrics:
+  - pesq
+  - stoi
+
+output:
+  dir: runs/arena-default
