@@ -1,0 +1,14 @@
+# EnCodec at each supported bandwidth on the 24kHz model.
+codecs:
+  - kind: encodec
+    sample_rate: 24000
+    bandwidth: 1.5
+  - kind: encodec
+    sample_rate: 24000
+    bandwidth: 3.0
+  - kind: encodec
+    sample_rate: 24000
+    bandwidth: 6.0
+  - kind: encodec
+    sample_rate: 24000
+    bandwidth: 12.0

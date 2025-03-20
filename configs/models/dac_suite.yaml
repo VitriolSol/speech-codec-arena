@@ -1,0 +1,14 @@
+# DAC at a few codebook depths.
+codecs:
+  - kind: dac
+    sample_rate: 24000
+    n_codebooks: 2
+  - kind: dac
+    sample_rate: 24000
+    n_codebooks: 4
+  - kind: dac
+    sample_rate: 24000
+    n_codebooks: 8
+  - kind: dac
+    sample_rate: 24000
+    n_codebooks: 16
