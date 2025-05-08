@@ -56,23 +56,8 @@ def _build_corpus(spec: dict) -> AudioCorpus:
 
 
 def _build_metrics(names: list[str]):
-    fns = {}
-    for n in names:
-        if n == "pesq":
-            from .metrics.stoi_pesq import pesq_score
-            fns[n] = pesq_score
-        elif n == "stoi":
-            from .metrics.stoi_pesq import stoi_score
-            fns[n] = stoi_score
-        elif n == "mcd":
-            from .metrics.mcd import mcd
-            fns[n] = mcd
-        elif n == "speaker_sim":
-            from .metrics.speaker_sim import speaker_similarity
-            fns[n] = speaker_similarity
-        else:
-            raise ValueError(f"unknown metric: {n}")
-    return fns
+    from .metrics.registry import resolve
+    return {n: resolve(n) for n in names}
 
 
 def cmd_run(args: argparse.Namespace) -> int:
