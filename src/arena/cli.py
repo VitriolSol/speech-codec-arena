@@ -87,6 +87,20 @@ def cmd_run(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(args: argparse.Namespace) -> int:
+    run_dir = Path(args.run)
+    with open(run_dir / "summary.json") as f:
+        summary = json.load(f)
+
+    # rebuild codec meta from summary — bitrate is baked in via adapter.describe()
+    from .plotting import radar
+
+    metrics = args.metrics.split(",")
+    out = radar(summary, metrics, out_path=run_dir / "radar.png")
+    print(f"wrote {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = argv or sys.argv[1:]
     p = argparse.ArgumentParser(prog="arena")
@@ -95,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
     run_p = sub.add_parser("run", help="run arena from a config file")
     run_p.add_argument("--config", type=Path, required=True)
     run_p.set_defaults(func=cmd_run)
+
+    rep_p = sub.add_parser("report", help="render plots from an existing run")
+    rep_p.add_argument("--run", type=Path, required=True)
+    rep_p.add_argument("--metrics", default="pesq,stoi,mcd,speaker_sim")
+    rep_p.set_defaults(func=cmd_report)
 
     args = p.parse_args(argv)
     return args.func(args)
