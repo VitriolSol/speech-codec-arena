@@ -20,8 +20,9 @@ def _mfcc(sr: int, n_mfcc: int = 13) -> torchaudio.transforms.MFCC:
             sample_rate=sr,
             n_mfcc=n_mfcc,
             melkwargs={
-                "n_fft": 400 if sr <= 16000 else 1024,
-                "hop_length": 160 if sr <= 16000 else 256,
+                # ~25 ms window / 10 ms hop at both 16k and 24k
+                "n_fft": max(512, int(0.025 * sr)),
+                "hop_length": max(128, int(0.010 * sr)),
                 "n_mels": 40,
                 "center": True,
             },
