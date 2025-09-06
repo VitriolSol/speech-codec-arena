@@ -46,11 +46,12 @@ class EncodecAdapter(CodecAdapter):
     @torch.no_grad()
     def encode(self, wav: torch.Tensor) -> torch.Tensor:
         assert self.model is not None, "call load() first"
+        if wav.dim() == 1:
+            wav = wav.unsqueeze(0)
         if wav.dim() == 2:
             wav = wav.unsqueeze(0)  # [1, C, T]
         wav = wav.to(self.device)
         encoded = self.model.encode(wav)
-        # encoded: list of (codes, scale)
         codes = torch.cat([c[0] for c in encoded], dim=-1)  # [1, n_q, T']
         return codes.squeeze(0)
 
