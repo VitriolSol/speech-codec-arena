@@ -17,13 +17,13 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
 ]
 dependencies = [
-    "torch>=2.1",
-    "torchaudio>=2.1",
-    "numpy>=1.24",
-    "scipy>=1.10",
+    "torch>=2.2",
+    "torchaudio>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
     "soundfile>=0.12",
     "PyYAML>=6.0",
-    "tqdm>=4.65",
+    "tqdm>=4.66",
 ]
 
 [project.optional-dependencies]
