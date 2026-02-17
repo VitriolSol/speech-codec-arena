@@ -1,5 +1,8 @@
 # Speech Codec Arena 🎙️
 
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 > A side-by-side harness for neural speech codecs. Pick a list of codecs, point it at some audio, get a table.
 
 I kept banging my head against the fact that every speech-LM paper reports codec quality on a slightly different slice of data, at a slightly different bitrate, with a slightly different PESQ implementation. This repo is my attempt to compare them on the same footing.
