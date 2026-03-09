@@ -45,7 +45,7 @@ def dump_jsonl(results: Iterable[UttResult], path: str | Path) -> None:
             f.write(json.dumps(asdict(r)) + "\n")
 
 
-def to_markdown_table(summary: dict, metrics: List[str]) -> str:
+def to_markdown_table(summary: dict, metrics: List[str], digits: int = 3) -> str:
     head = ["codec"] + metrics
     lines = ["| " + " | ".join(head) + " |",
              "|" + "|".join(["---"] * len(head)) + "|"]
@@ -53,6 +53,6 @@ def to_markdown_table(summary: dict, metrics: List[str]) -> str:
         row = [codec]
         for m in metrics:
             entry = by_metric.get(m)
-            row.append(f"{entry['mean']:.3f}" if entry else "—")
+            row.append(f"{entry['mean']:.{digits}f}" if entry else "—")
         lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
