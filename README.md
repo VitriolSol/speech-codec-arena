@@ -102,8 +102,11 @@ A few calls that aren't obvious:
 - [x] EnCodec, DAC, Mimi, SpeechTokenizer adapters
 - [x] PESQ / STOI / MCD / SpkSim metrics
 - [x] Radar + R-D plots
+- [x] Pluggable custom metrics
+- [x] Chunked runner for long-form audio
 - [ ] Automatic bitrate sweeps for variable-bitrate codecs
 - [ ] Audio-LM downstream eval hooks (WER after TTS round-trip)
+- [ ] LibriTTS / EARS support
 
 ## License
 
